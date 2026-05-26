@@ -7,11 +7,11 @@
 # license agreement from NVIDIA CORPORATION is strictly prohibited.
 
 
-from nerf_runner import *
+from    foundationpose.bundlesdf.nerf_runner import *
 code_dir = os.path.dirname(os.path.realpath(__file__))
 sys.path.append(f'{code_dir}/../')
-from datareader import *
-from bundlesdf.tool import *
+from    foundationpose.datareader import *
+from    foundationpose.bundlesdf.tool import *
 import yaml,argparse
 
 

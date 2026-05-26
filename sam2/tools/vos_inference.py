@@ -11,7 +11,7 @@ from collections import defaultdict
 import numpy as np
 import torch
 from PIL import Image
-from sam2.build_sam import build_sam2_video_predictor
+from    sam2.sam2.build_sam import build_sam2_video_predictor
 
 
 # the PNG palette for DAVIS 2017 dataset

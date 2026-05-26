@@ -7,10 +7,10 @@ import math
 import numpy as np
 import matplotlib.pyplot as plt
 
-from bop_toolkit_lib import config
-from bop_toolkit_lib import dataset_params
-from bop_toolkit_lib import inout
-from bop_toolkit_lib import misc
+from   bop_toolkit.bop_toolkit_lib import config
+from   bop_toolkit.bop_toolkit_lib import dataset_params
+from   bop_toolkit.bop_toolkit_lib import inout
+from   bop_toolkit.bop_toolkit_lib import misc
 
 
 # PARAMETERS.

@@ -6,20 +6,24 @@
 # distribution of this software and related documentation without an express
 # license agreement from NVIDIA CORPORATION is strictly prohibited.
 import copy
+from typing import Optional
 
 import numpy as np
 import nvdiffrast.torch as dr
 
-from foundationpose.Utils import *
-from foundationpose.datareader import *
+from   foundationpose.Utils import *
+from   foundationpose.datareader import *
 import itertools
-from foundationpose.learning.training.predict_score import *
-from foundationpose.learning.training.predict_pose_refine import *
+from   foundationpose.learning.training.predict_score import *
+from   foundationpose.learning.training.predict_pose_refine import *
+
 
 class Any6D:
     def __init__(self, symmetry_tfs=None, mesh=None, scorer: ScorePredictor = ScorePredictor(),
                  refiner: PoseRefinePredictor = PoseRefinePredictor(), glctx=dr.RasterizeCudaContext(), debug=0,
-                 debug_dir='./debug/'):
+                 debug_dir='./debug/',
+                 vggt_depth_fusion: Optional['VGGTDepthFusion'] = None,
+                 vggt_feature_matcher: Optional['VGGTFeatureMatcher'] = None):
         self.gt_pose = None
         self.ignore_normal_flip = True
         self.debug = debug
@@ -48,6 +52,11 @@ class Any6D:
             self.refiner = PoseRefinePredictor()
 
         self.pose_last = None  # Used for tracking; per the centered mesh
+
+        # ── VGGT-Ω integration modules (Contribution 1 & 2) ──
+        self.vggt_depth_fusion = vggt_depth_fusion
+        self.vggt_feature_matcher = vggt_feature_matcher
+        self.use_vggt_depth = vggt_depth_fusion is not None
 
     def reset_object(self, mesh=None, symmetry_tfs=None):
 
@@ -229,6 +238,22 @@ class Any6D:
             else:
                 self.glctx = glctx
 
+        # ── VGGT-Ω depth fusion (Contribution 1) ──
+        if self.use_vggt_depth and self.vggt_depth_fusion is not None:
+            depth_vggt, depth_conf = self.vggt_depth_fusion.get_fused_depth(
+                rgb=rgb, sensor_depth=depth, mask=ob_mask,
+            )
+            # Log the quality improvement
+            if self.debug >= 1:
+                valid_mask = ob_mask.astype(bool) & (depth > 0.001)
+                if valid_mask.any():
+                    orig_median = np.median(depth[valid_mask])
+                    new_median = np.median(depth_vggt[valid_mask])
+                    print(f"[VGGTDepth] sensor_depth median={orig_median:.4f}, "
+                          f"vggt_fused median={new_median:.4f}, "
+                          f"mean_conf={depth_conf[ob_mask].mean():.4f}")
+            depth = depth_vggt
+
         depth = erode_depth(depth, radius=2, device='cuda')
         depth = bilateral_filter_depth(depth, radius=2, device='cuda')
 
@@ -323,6 +348,19 @@ class Any6D:
                 self.glctx = dr.RasterizeCudaContext()
             else:
                 self.glctx = glctx
+
+        # ── VGGT-Ω depth fusion (Contribution 1) ──
+        if self.use_vggt_depth and self.vggt_depth_fusion is not None:
+            depth_vggt, depth_conf = self.vggt_depth_fusion.get_fused_depth(
+                rgb=rgb, sensor_depth=depth, mask=ob_mask,
+            )
+            if self.debug >= 1:
+                valid_mask = ob_mask.astype(bool) & (depth > 0.001)
+                if valid_mask.any():
+                    print(f"[VGGTDepth-Any6D] sensor_depth median={np.median(depth[valid_mask]):.4f}, "
+                          f"vggt_fused median={np.median(depth_vggt[valid_mask]):.4f}, "
+                          f"mean_conf={depth_conf[ob_mask].mean():.4f}")
+            depth = depth_vggt
 
         depth = erode_depth(depth, radius=2, device='cuda')
         depth = bilateral_filter_depth(depth, radius=2, device='cuda')
@@ -601,6 +639,13 @@ class Any6D:
             raise RuntimeError
         # logging.info("Welcome")
 
+        # ── VGGT-Ω depth fusion for tracking ──
+        if self.use_vggt_depth and self.vggt_depth_fusion is not None:
+            depth_vggt, _ = self.vggt_depth_fusion.get_fused_depth(
+                rgb=rgb, sensor_depth=depth, mask=None,
+            )
+            depth = depth_vggt
+
         depth = torch.as_tensor(depth, device='cuda', dtype=torch.float)
         depth = erode_depth(depth, radius=2, device='cuda')
         depth = bilateral_filter_depth(depth, radius=2, device='cuda')
@@ -628,6 +673,13 @@ class Any6D:
             raise RuntimeError
         # logging.info("Welcome")
 
+        # ── VGGT-Ω depth fusion for tracking ──
+        if self.use_vggt_depth and self.vggt_depth_fusion is not None:
+            depth_vggt, _ = self.vggt_depth_fusion.get_fused_depth(
+                rgb=rgb, sensor_depth=depth, mask=None,
+            )
+            depth = depth_vggt
+
         depth = torch.as_tensor(depth, device='cuda', dtype=torch.float)
         depth = erode_depth(depth, radius=2, device='cuda')
         depth = bilateral_filter_depth(depth, radius=2, device='cuda')
@@ -644,3 +696,46 @@ class Any6D:
             extra['vis'] = vis
         self.pose_last = pose
         return (pose @ self.get_tf_to_centered_mesh()).data.cpu().numpy().reshape(4, 4)
+
+    # ─────────────────────────────────────────────────────────────────
+    # VGGT-Ω 跨帧特征增强匹配 (Contribution 2)
+    # ─────────────────────────────────────────────────────────────────
+    def compute_vggt_correspondences(
+        self,
+        rgb_ref: np.ndarray,
+        rgb_query: np.ndarray,
+        mask_ref: np.ndarray,
+        mask_query: np.ndarray,
+        threshold: float = 0.9,
+        max_corrs: int = 200,
+    ):
+        """
+        Use VGGT-Ω intermediate features to compute enhanced
+        pixel correspondences between reference and query frames.
+
+        Parameters
+        ----------
+        rgb_ref, rgb_query : np.ndarray, (H, W, 3)
+            Reference and query RGB images.
+        mask_ref, mask_query : np.ndarray, (H, W)
+            Object masks (bool).
+        threshold : float
+            Matching threshold for nn_correspondences.
+        max_corrs : int
+            Maximum number of correspondences.
+
+        Returns
+        -------
+        matches_ref : np.ndarray, (M, 2)
+        matches_query : np.ndarray, (M, 2)
+        scores : np.ndarray, (M,)
+        """
+        if self.vggt_feature_matcher is None:
+            raise RuntimeError(
+                "VGGTFeatureMatcher not provided. "
+                "Pass vggt_feature_matcher to Any6D constructor."
+            )
+        return self.vggt_feature_matcher.compute_correspondences(
+            rgb_ref, rgb_query, mask_ref, mask_query,
+            threshold=threshold, max_corrs=max_corrs,
+        )

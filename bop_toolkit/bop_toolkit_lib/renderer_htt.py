@@ -6,8 +6,8 @@
 
 import trimesh
 
-from bop_toolkit_lib import misc
-from bop_toolkit_lib import renderer
+from   bop_toolkit.bop_toolkit_lib import misc
+from   bop_toolkit.bop_toolkit_lib import renderer
 
 from hand_tracking_toolkit.rasterizer import rasterize_mesh
 from hand_tracking_toolkit.camera import CameraModel

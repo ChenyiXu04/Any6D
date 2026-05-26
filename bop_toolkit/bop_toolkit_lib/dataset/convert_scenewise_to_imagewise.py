@@ -6,7 +6,8 @@ import shutil
 
 import tqdm
 
-from bop_toolkit_lib.dataset import bop_imagewise, bop_scenewise
+from   bop_toolkit.bop_toolkit_lib.dataset import bop_imagewise
+from   bop_toolkit.bop_toolkit_lib.dataset import bop_scenewise
 
 
 def convert_scene_to_imagewise(

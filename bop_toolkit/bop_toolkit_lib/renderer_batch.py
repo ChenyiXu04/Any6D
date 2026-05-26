@@ -6,8 +6,9 @@ import os
 
 import multiprocessing
 import shutil
-from bop_toolkit_lib import inout, misc
-from bop_toolkit_lib.pose_error import POSE_ERROR_VSD_ARGS
+from   bop_toolkit.bop_toolkit_lib import inout
+from   bop_toolkit.bop_toolkit_lib import misc
+from   bop_toolkit.bop_toolkit_lib.pose_error import POSE_ERROR_VSD_ARGS
 
 
 class BatchRenderer:

@@ -4,7 +4,7 @@
 import numpy as np
 import torch
 import gc
-from bop_toolkit_lib import misc_torch as misc
+from   bop_toolkit.bop_toolkit_lib import misc_torch as misc
 
 MAX_BATCH_SIZE = 200  # (1.0 GB in average, less than 2 GB for all BOP objects)
 

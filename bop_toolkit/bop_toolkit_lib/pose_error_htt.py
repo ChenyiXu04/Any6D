@@ -1,5 +1,5 @@
 import numpy as np
-from bop_toolkit_lib.misc import transform_pts_Rt
+from   bop_toolkit.bop_toolkit_lib.misc import transform_pts_Rt
 from hand_tracking_toolkit.camera import model_by_name, CameraModel 
 
 

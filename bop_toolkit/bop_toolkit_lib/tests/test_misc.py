@@ -1,10 +1,10 @@
 import torch
 import numpy as np
 import unittest
-from bop_toolkit_lib import misc
-from bop_toolkit_lib import misc_torch as misct
-from bop_toolkit_lib import pose_error_htt
-from bop_toolkit_lib import transform
+from   bop_toolkit.bop_toolkit_lib import misc
+from   bop_toolkit.bop_toolkit_lib import misc_torch as misct
+from   bop_toolkit.bop_toolkit_lib import pose_error_htt
+from   bop_toolkit.bop_toolkit_lib import transform
 
 from hand_tracking_toolkit.camera import PinholePlaneCameraModel
 

@@ -13,8 +13,8 @@ from typing import Any, Dict, Generator, List
 
 import numpy as np
 import torch
-from app_conf import APP_ROOT, MODEL_SIZE
-from inference.data_types import (
+from    sam2.demo.backend.server.app_conf import APP_ROOT, MODEL_SIZE
+from    sam2.demo.backend.server.inference.data_types import (
     AddMaskRequest,
     AddPointsRequest,
     CancelPorpagateResponse,
@@ -34,7 +34,7 @@ from inference.data_types import (
     StartSessionResponse,
 )
 from pycocotools.mask import decode as decode_masks, encode as encode_masks
-from sam2.build_sam import build_sam2_video_predictor
+from    sam2.sam2.build_sam import build_sam2_video_predictor
 
 
 logger = logging.getLogger(__name__)

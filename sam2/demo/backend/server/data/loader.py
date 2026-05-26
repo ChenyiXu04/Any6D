@@ -11,8 +11,8 @@ from pathlib import Path
 from typing import Dict, Optional
 
 import imagesize
-from app_conf import GALLERY_PATH, POSTERS_PATH, POSTERS_PREFIX
-from data.data_types import Video
+from    sam2.demo.backend.server.app_conf import GALLERY_PATH, POSTERS_PATH, POSTERS_PREFIX
+from    sam2.demo.backend.server.data.data_types import Video
 from tqdm import tqdm
 
 

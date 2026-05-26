@@ -10,8 +10,8 @@ import math
 import numpy as np
 from scipy import spatial
 
-from bop_toolkit_lib import misc
-from bop_toolkit_lib import visibility
+from   bop_toolkit.bop_toolkit_lib import misc
+from   bop_toolkit.bop_toolkit_lib import visibility
 
 
 # Standard Library

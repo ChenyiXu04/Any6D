@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 import av
-from app_conf import FFMPEG_NUM_THREADS
+from    sam2.demo.backend.server.app_conf import FFMPEG_NUM_THREADS
 from dataclasses_json import dataclass_json
 
 TRANSCODE_VERSION = 1

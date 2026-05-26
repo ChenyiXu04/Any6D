@@ -5,11 +5,11 @@ import os
 import torchvision
 import trimesh
 
-from sam2.sam2.build_sam import build_sam2
-from sam2.sam2.sam2_image_predictor import SAM2ImagePredictor
-from instantmesh.src.utils.infer_util import remove_background, resize_foreground
-from instantmesh.src.utils.train_util import instantiate_from_config
-from instantmesh.src.utils.camera_util import FOV_to_intrinsics, get_zero123plus_input_cameras, get_circular_camera_poses
+from   sam2.sam2.build_sam import build_sam2
+from   sam2.sam2.sam2_image_predictor import SAM2ImagePredictor
+from   instantmesh.src.utils.infer_util import remove_background, resize_foreground
+from   instantmesh.src.utils.train_util import instantiate_from_config
+from   instantmesh.src.utils.camera_util import FOV_to_intrinsics, get_zero123plus_input_cameras, get_circular_camera_poses
 from PIL import Image
 from omegaconf import OmegaConf
 

@@ -12,14 +12,14 @@ from typing import Iterable, List, Optional, Tuple, Union
 
 import av
 import strawberry
-from app_conf import (
+from    sam2.demo.backend.server.app_conf import (
     DATA_PATH,
     DEFAULT_VIDEO_PATH,
     MAX_UPLOAD_VIDEO_DURATION,
     UPLOADS_PATH,
     UPLOADS_PREFIX,
 )
-from data.data_types import (
+from    sam2.demo.backend.server.data.data_types import (
     AddPointsInput,
     CancelPropagateInVideo,
     CancelPropagateInVideoInput,
@@ -36,10 +36,10 @@ from data.data_types import (
     StartSessionInput,
     Video,
 )
-from data.loader import get_video
-from data.store import get_videos
-from data.transcoder import get_video_metadata, transcode, VideoMetadata
-from inference.data_types import (
+from    sam2.demo.backend.server.data.loader import get_video
+from    sam2.demo.backend.server.data.store import get_videos
+from    sam2.demo.backend.server.data.transcoder import get_video_metadata, transcode, VideoMetadata
+from    sam2.demo.backend.server.inference.data_types import (
     AddPointsRequest,
     CancelPropagateInVideoRequest,
     CancelPropagateInVideoRequest,
@@ -49,7 +49,7 @@ from inference.data_types import (
     RemoveObjectRequest,
     StartSessionRequest,
 )
-from inference.predictor import InferenceAPI
+from    sam2.demo.backend.server.inference.predictor import InferenceAPI
 from strawberry import relay
 from strawberry.file_uploads import Upload
 

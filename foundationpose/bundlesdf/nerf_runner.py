@@ -25,8 +25,8 @@ import matplotlib.pyplot as plt
 code_dir = os.path.dirname(os.path.realpath(__file__))
 sys.path.append(f'{code_dir}/../')
 sys.path.append(f'{code_dir}')
-from nerf_helpers import *
-from Utils import *
+from    foundationpose.bundlesdf.nerf_helpers import *
+from    foundationpose.Utils import *
 
 
 def batchify(fn, chunk):
@@ -1130,7 +1130,7 @@ class NerfRunner:
     if self.models['pose_array'] is not None:
       tf = self.models['pose_array'].get_matrices(frame_ids)@tf
     tf = tf.data.cpu().numpy()
-    from offscreen_renderer import ModelRendererOffscreen
+    from    foundationpose.offscreen_renderer import ModelRendererOffscreen
 
     tex_image = torch.zeros((tex_res,tex_res,3)).cuda().float()
     weight_tex_image = torch.zeros(tex_image.shape[:-1]).cuda().float()

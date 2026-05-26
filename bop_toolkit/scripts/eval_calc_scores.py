@@ -24,12 +24,12 @@ import os
 import time
 import argparse
 
-from bop_toolkit_lib import config
-from bop_toolkit_lib import dataset_params
-from bop_toolkit_lib import inout
-from bop_toolkit_lib import misc
-from bop_toolkit_lib import pose_matching
-from bop_toolkit_lib import score
+from   bop_toolkit.bop_toolkit_lib import config
+from   bop_toolkit.bop_toolkit_lib import dataset_params
+from   bop_toolkit.bop_toolkit_lib import inout
+from   bop_toolkit.bop_toolkit_lib import misc
+from   bop_toolkit.bop_toolkit_lib import pose_matching
+from   bop_toolkit.bop_toolkit_lib import score
 
 # Get the base name of the file without the .py extension
 file_name = os.path.splitext(os.path.basename(__file__))[0]

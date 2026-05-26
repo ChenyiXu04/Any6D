@@ -13,7 +13,7 @@ import numpy as np
 import logging
 from scipy.spatial import distance
 
-from bop_toolkit_lib import transform
+from   bop_toolkit.bop_toolkit_lib import transform
 
 logging.basicConfig()
 

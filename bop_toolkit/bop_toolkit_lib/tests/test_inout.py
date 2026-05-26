@@ -1,7 +1,7 @@
 import os
 import unittest
 
-from bop_toolkit_lib import inout
+from   bop_toolkit.bop_toolkit_lib import inout
 
 
 class TestInout(unittest.TestCase):

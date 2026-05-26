@@ -45,8 +45,8 @@ import tarfile
 
 import numpy as np
 
-from bop_toolkit_lib import inout
-from bop_toolkit_lib.dataset import bop_imagewise
+from   bop_toolkit.bop_toolkit_lib import inout
+from   bop_toolkit.bop_toolkit_lib.dataset import bop_imagewise
 
 
 def decode_sample(

@@ -6,9 +6,9 @@
 import os
 import argparse
 
-from bop_toolkit_lib import config
-from bop_toolkit_lib import inout
-from bop_toolkit_lib import misc
+from   bop_toolkit.bop_toolkit_lib import config
+from   bop_toolkit.bop_toolkit_lib import inout
+from   bop_toolkit.bop_toolkit_lib import misc
 
 
 # PARAMETERS (some can be overwritten by the command line arguments below).

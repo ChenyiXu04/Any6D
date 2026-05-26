@@ -10,7 +10,7 @@ from collections import defaultdict
 import copy
 from skimage import measure
 from itertools import groupby
-from bop_toolkit_lib import misc
+from   bop_toolkit.bop_toolkit_lib import misc
 
 
 def create_image_info(image_id, file_name, image_size):

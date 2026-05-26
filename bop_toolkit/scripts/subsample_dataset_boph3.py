@@ -6,9 +6,9 @@
 
 import os
 import argparse
-from bop_toolkit_lib import config
-from bop_toolkit_lib import inout
-from bop_toolkit_lib import dataset_params
+from   bop_toolkit.bop_toolkit_lib import config
+from   bop_toolkit.bop_toolkit_lib import inout
+from   bop_toolkit.bop_toolkit_lib import dataset_params
 from tqdm import tqdm
 
 # Get the base name of the file without the .py extension

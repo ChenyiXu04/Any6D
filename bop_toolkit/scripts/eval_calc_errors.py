@@ -10,14 +10,14 @@ import copy
 import numpy as np
 import multiprocessing
 
-from bop_toolkit_lib import config
-from bop_toolkit_lib import dataset_params
-from bop_toolkit_lib import inout
-from bop_toolkit_lib import misc
-from bop_toolkit_lib import pose_error
+from   bop_toolkit.bop_toolkit_lib import config
+from   bop_toolkit.bop_toolkit_lib import dataset_params
+from   bop_toolkit.bop_toolkit_lib import inout
+from   bop_toolkit.bop_toolkit_lib import misc
+from   bop_toolkit.bop_toolkit_lib import pose_error
 
-from bop_toolkit_lib import renderer
-from bop_toolkit_lib import renderer_batch
+from   bop_toolkit.bop_toolkit_lib import renderer
+from   bop_toolkit.bop_toolkit_lib import renderer_batch
 
 # Get the base name of the file without the .py extension
 file_name = os.path.splitext(os.path.basename(__file__))[0]
@@ -25,7 +25,7 @@ logger = misc.get_logger(file_name)
 
 htt_available = False
 try:
-    from bop_toolkit_lib import pose_error_htt
+    from   bop_toolkit.bop_toolkit_lib import pose_error_htt
     htt_available = True
 except ImportError as e:
     logger.warn("""Missing hand_tracking_toolkit dependency, 

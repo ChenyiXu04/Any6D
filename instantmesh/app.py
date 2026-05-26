@@ -11,14 +11,14 @@ from einops import rearrange, repeat
 from tqdm import tqdm
 from diffusers import DiffusionPipeline, EulerAncestralDiscreteScheduler
 
-from src.utils.train_util import instantiate_from_config
-from src.utils.camera_util import (
+from    instantmesh.src.utils.train_util import instantiate_from_config
+from    instantmesh.src.utils.camera_util import (
     FOV_to_intrinsics, 
     get_zero123plus_input_cameras,
     get_circular_camera_poses,
 )
-from src.utils.mesh_util import save_obj, save_glb
-from src.utils.infer_util import remove_background, resize_foreground, images_to_video
+from    instantmesh.src.utils.mesh_util import save_obj, save_glb
+from    instantmesh.src.utils.infer_util import remove_background, resize_foreground, images_to_video
 
 import tempfile
 from huggingface_hub import hf_hub_download

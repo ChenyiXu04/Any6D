@@ -7,7 +7,7 @@
 # license agreement from NVIDIA CORPORATION is strictly prohibited.
 
 
-from foundationpose.Utils import *
+from   foundationpose.Utils import *
 import json,os,sys
 
 

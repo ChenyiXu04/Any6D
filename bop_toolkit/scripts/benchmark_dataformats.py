@@ -3,9 +3,11 @@ import argparse
 import numpy as np
 import json
 import time
+from   bop_toolkit.bop_toolkit_lib.dataset import bop_scenewise
 import webdataset as wds
 
-from bop_toolkit_lib.dataset import bop_imagewise, bop_scenewise, bop_webdataset
+from   bop_toolkit.bop_toolkit_lib.dataset import bop_webdataset
+from   bop_toolkit.bop_toolkit_lib.dataset import bop_imagewise
 
 
 def print_summary(timings):

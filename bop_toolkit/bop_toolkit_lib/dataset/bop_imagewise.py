@@ -24,7 +24,8 @@ import pathlib
 
 import numpy as np
 
-from bop_toolkit_lib import inout, pycoco_utils
+from   bop_toolkit.bop_toolkit_lib import inout
+from   bop_toolkit.bop_toolkit_lib import pycoco_utils
 
 
 def _save_scene_dict(

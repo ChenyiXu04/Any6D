@@ -9,9 +9,9 @@ modifier).
 
 import os
 
-from bop_toolkit_lib import config
-from bop_toolkit_lib import dataset_params
-from bop_toolkit_lib import misc
+from   bop_toolkit.bop_toolkit_lib import config
+from   bop_toolkit.bop_toolkit_lib import dataset_params
+from   bop_toolkit.bop_toolkit_lib import misc
 
 
 # PARAMETERS.

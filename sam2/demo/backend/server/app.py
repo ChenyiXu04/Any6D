@@ -6,7 +6,7 @@
 import logging
 from typing import Any, Generator
 
-from app_conf import (
+from    sam2.demo.backend.server.app_conf import (
     GALLERY_PATH,
     GALLERY_PREFIX,
     POSTERS_PATH,
@@ -14,14 +14,14 @@ from app_conf import (
     UPLOADS_PATH,
     UPLOADS_PREFIX,
 )
-from data.loader import preload_data
-from data.schema import schema
-from data.store import set_videos
+from    sam2.demo.backend.server.data.loader import preload_data
+from    sam2.demo.backend.server.data.schema import schema
+from    sam2.demo.backend.server.data.store import set_videos
 from flask import Flask, make_response, Request, request, Response, send_from_directory
 from flask_cors import CORS
-from inference.data_types import PropagateDataResponse, PropagateInVideoRequest
-from inference.multipart import MultipartResponseBuilder
-from inference.predictor import InferenceAPI
+from    sam2.demo.backend.server.inference.data_types import PropagateDataResponse, PropagateInVideoRequest
+from    sam2.demo.backend.server.inference.multipart import MultipartResponseBuilder
+from    sam2.demo.backend.server.inference.predictor import InferenceAPI
 from strawberry.flask.views import GraphQLView
 
 logger = logging.getLogger(__name__)

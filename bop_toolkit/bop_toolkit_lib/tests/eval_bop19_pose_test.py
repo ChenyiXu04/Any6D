@@ -7,8 +7,8 @@ import subprocess
 import argparse
 from tqdm import tqdm
 
-from bop_toolkit_lib import config
-from bop_toolkit_lib import misc
+from   bop_toolkit.bop_toolkit_lib import config
+from   bop_toolkit.bop_toolkit_lib import misc
 
 
 # PARAMETERS (some can be overwritten by the command line arguments below).

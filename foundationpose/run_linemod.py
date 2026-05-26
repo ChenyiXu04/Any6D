@@ -7,7 +7,7 @@
 # license agreement from NVIDIA CORPORATION is strictly prohibited.
 
 
-from Utils import *
+from    foundationpose.Utils import *
 import json,uuid,joblib,os,sys
 import scipy.spatial as spatial
 from multiprocessing import Pool
@@ -15,8 +15,8 @@ import multiprocessing
 from functools import partial
 from itertools import repeat
 import itertools
-from datareader import *
-from estimater import *
+from    foundationpose.datareader import *
+from    foundationpose.estimater import *
 code_dir = os.path.dirname(os.path.realpath(__file__))
 sys.path.append(f'{code_dir}/mycpp/build')
 import yaml

@@ -20,7 +20,7 @@ import re
 
 import numpy as np
 
-import bop_toolkit_lib.inout as inout
+import   bop_toolkit.bop_toolkit_lib.inout as inout
 
 
 def instance_id_from_mask_filename(fn):

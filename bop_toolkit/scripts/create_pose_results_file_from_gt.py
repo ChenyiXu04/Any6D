@@ -8,10 +8,10 @@ Create POSE result files from ground truth annotation and targets file.
 import os
 import argparse
 
-from bop_toolkit_lib import config
-from bop_toolkit_lib import dataset_params
-from bop_toolkit_lib import inout
-from bop_toolkit_lib import misc
+from   bop_toolkit.bop_toolkit_lib import config
+from   bop_toolkit.bop_toolkit_lib import dataset_params
+from   bop_toolkit.bop_toolkit_lib import inout
+from   bop_toolkit.bop_toolkit_lib import misc
 
 
 # PARAMETERS (can be overwritten by the command line arguments below).

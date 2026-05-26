@@ -7,8 +7,8 @@ from dataclasses import dataclass
 from typing import Iterable, List, Optional
 
 import strawberry
-from app_conf import API_URL
-from data.resolver import resolve_videos
+from    sam2.demo.backend.server.app_conf import API_URL
+from    sam2.demo.backend.server.data.resolver import resolve_videos
 from dataclasses_json import dataclass_json
 from strawberry import relay
 

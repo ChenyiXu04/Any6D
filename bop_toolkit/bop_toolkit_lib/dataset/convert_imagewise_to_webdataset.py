@@ -8,7 +8,7 @@ import tarfile
 import numpy as np
 import webdataset as wds
 
-from bop_toolkit_lib.dataset import bop_imagewise
+from   bop_toolkit.bop_toolkit_lib.dataset import bop_imagewise
 
 
 def parse_args():

@@ -13,7 +13,7 @@ from torch import Tensor
 import torch.nn.functional as F
 from scipy.optimize import linear_sum_assignment
 from torch.distributions import Categorical
-from bop_toolkit.bop_toolkit_lib.pose_error_custom import my_mspd, my_mssd, vsd
+from   bop_toolkit.bop_toolkit_lib.pose_error_custom import my_mspd, my_mssd, vsd
 
 
 def unique_matches(matches: torch.Tensor) -> torch.Tensor:

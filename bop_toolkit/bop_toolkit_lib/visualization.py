@@ -9,8 +9,8 @@ import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from bop_toolkit_lib import inout
-from bop_toolkit_lib import misc
+from   bop_toolkit.bop_toolkit_lib import inout
+from   bop_toolkit.bop_toolkit_lib import misc
 
 # Get the base name of the file without the .py extension
 file_name = os.path.splitext(os.path.basename(__file__))[0]

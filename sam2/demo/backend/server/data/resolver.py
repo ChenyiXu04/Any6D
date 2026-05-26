@@ -10,7 +10,7 @@ def resolve_videos(node_ids: Iterable[str], required: bool = False):
     """
     Resolve videos given node ids.
     """
-    from data.store import get_videos
+    from    sam2.demo.backend.server.data.store import get_videos
 
     all_videos = get_videos()
     return [

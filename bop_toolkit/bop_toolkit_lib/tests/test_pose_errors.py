@@ -2,17 +2,19 @@ import os
 from pathlib import Path
 import unittest
 import numpy as np
+from   bop_toolkit.bop_toolkit_lib import pose_error
 import torch
 
-from bop_toolkit_lib.config import datasets_path
-from bop_toolkit_lib.dataset_params import get_split_params, get_model_params
-from bop_toolkit_lib.inout import load_ply, load_json, load_scene_gt, load_scene_camera
-from bop_toolkit_lib.misc import get_symmetry_transformations
+from   bop_toolkit.bop_toolkit_lib.config import datasets_path
+from   bop_toolkit.bop_toolkit_lib.dataset_params import get_split_params, get_model_params
+from   bop_toolkit.bop_toolkit_lib.inout import load_ply, load_json, load_scene_gt, load_scene_camera
+from   bop_toolkit.bop_toolkit_lib.misc import get_symmetry_transformations
 
-from bop_toolkit_lib import transform
-from bop_toolkit_lib import pose_error, pose_error_gpu, pose_error_htt 
+from   bop_toolkit.bop_toolkit_lib import transform
+from   bop_toolkit.bop_toolkit_lib import pose_error_htt 
 
 from hand_tracking_toolkit.camera import PinholePlaneCameraModel
+from   bop_toolkit.bop_toolkit_lib import pose_error_gpu
 
 
 assert "BOP_PATH" in os.environ, "BOP_PATH environment variable is not defined"

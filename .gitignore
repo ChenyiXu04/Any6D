@@ -4,6 +4,7 @@ __pycache__/
 
 .idea/
 
+data/
 results
 sam2/checkpoints/
 instantmesh/ckpts/

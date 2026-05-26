@@ -7,11 +7,14 @@ import inspect
 import os
 from typing import Hashable
 
+from   bop_toolkit.bop_toolkit_lib import inout
+from   bop_toolkit.bop_toolkit_lib import misc
+
 os.environ["PYOPENGL_PLATFORM"] = "egl"
 import numpy as np
 import OpenGL.GL as gl
 import vispy
-from bop_toolkit_lib import inout, misc, renderer
+from   bop_toolkit.bop_toolkit_lib import renderer
 from vispy import app, gloo
 
 # app backends: glfw, pyglet, egl
